@@ -12,7 +12,7 @@ kind create cluster
 # install helm-managed components
 helm install eg oci://docker.io/envoyproxy/gateway-helm \
   --version $ENVOY_GATEWAY_VERSION \
-  -n envoy-gateway-system \
+  --namespace envoy-gateway-system \
   --create-namespace
 
 helm install \
@@ -22,8 +22,7 @@ helm install \
   --create-namespace \
   --set crds.enabled=true
 
-helm upgrade trust-manager oci://quay.io/jetstack/charts/trust-manager \
-  --install \
+helm install trust-manager oci://quay.io/jetstack/charts/trust-manager \
   --version $TRUSTMANAGER_VERSION \
   --namespace cert-manager \
   --set crds.enabled=true \
