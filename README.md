@@ -1,6 +1,8 @@
 
 # Local Kubernetes Environment
 
+## Overview
+
 The `./setup.sh` script creates a `kind` cluster and configures it with:
 
 - a gateway named `"default"` (using an Envoy gateway controller)
