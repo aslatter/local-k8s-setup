@@ -2,12 +2,12 @@
 apiVersion: trust.cert-manager.io/v1alpha1
 kind: Bundle
 metadata:
-  name: cluster-ca-bundle
+  name: cluster-issuer-bundle
 spec:
   sources:
   - useDefaultCAs: false
   - secret:
-      name: "root-secret"
+      name: cluster-issuer-root-secret
       key: "tls.crt"
   target:
     configMap:
