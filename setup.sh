@@ -28,6 +28,7 @@ helm install \
   --version $TRUSTMANAGER_VERSION \
   --namespace cert-manager \
   --set crds.enabled=true \
+  --wait
 
 # install k8s components
 kubectl apply -f k8s
